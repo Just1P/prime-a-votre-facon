@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurateur Prime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <!-- En-tête Amazon.fr (écran 1 · Bilan Prime) -->
+  <header class="amzbar reveal" style="--i:0" data-show="intro">
+    <img class="amzbar__logo" src="assets/logo-amazon.png" width="153" height="50" alt="amazon.fr">
+    <div class="amzbar__deliver">
+      <img src="assets/icon-localisation.svg" width="19" height="19" alt="">
+      <span>Livraison à 75010 Paris</span>
+    </div>
+    <form class="amzbar__search" role="search" onsubmit="return false">
+      <span class="amzbar__cat">Toutes nos catégories ▾</span>
+      <input type="search" placeholder="Rechercher Amazon.fr" aria-label="Rechercher Amazon.fr">
+      <button type="submit" class="amzbar__go" aria-label="Rechercher"><img src="assets/icon-loupe.svg" width="36" height="36" alt=""></button>
+    </form>
+    <div class="amzbar__lang"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>FR ▾</div>
+    <div class="amzbar__account">
+      <span class="account__hello">Bonjour Thomas</span>
+      <strong>Compte et listes ▾</strong>
+    </div>
+    <strong class="amzbar__orders">Commandes</strong>
+    <div class="amzbar__cart">
+      <span class="amzbar__cart-icon"><img src="assets/icon-panier.svg" width="51" height="41" alt=""><b>0</b></span>
+      <strong>Panier</strong>
+    </div>
+  </header>
+
+  <!-- En-tête Prime (configurateur) -->
+  <header class="topbar reveal" style="--i:0" data-show="compose" hidden>
+    <img class="topbar__logo" src="assets/logo-prime-dark.png" width="94" height="34" alt="prime">
+    <div class="topbar__right">
+      <span class="pill-outline">Maquette conceptuelle</span>
+      <div class="account">
+        <span class="account__hello">Bonjour Thomas</span>
+        <strong>Compte et listes</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Prime -->
+  <nav class="primenav reveal" style="--i:1" aria-label="Navigation Prime">
+    <img class="primenav__logo" src="assets/logo-prime-blue.png" width="79" height="35" alt="prime">
+    <a href="#">Avantages</a>
+    <a href="#">Offres en exclusivité</a>
+    <a href="#" class="is-active" aria-current="page">Gérer mon abonnement</a>
+    <a href="#">Aide</a>
+  </nav>
+
+  <!-- Résumé de l'abonnement -->
+  <section class="summary reveal" style="--i:2" aria-label="Résumé de l'abonnement">
+    <div class="summary__col summary__profile">
+      <div class="avatar">T</div>
+      <div>
+        <p class="summary__prime">prime</p>
+        <p class="summary__name">Thomas Martin</p>
+      </div>
+    </div>
+    <div class="summary__col" data-show="intro">
+      <p class="summary__label">Abonnement</p>
+      <p class="summary__value">Mensuel <span data-bind="full-price">6,99 €</span></p>
+      <a href="#" class="summary__link">Voir l'offre annuelle</a>
+    </div>
+    <div class="summary__col" data-show="compose" hidden>
+      <p class="summary__label">Abonnement</p>
+      <p class="summary__value">Personnalisé <span data-bind="total">4,98 €</span></p>
+      <a href="#composer" class="summary__link" data-bind="count-text">2 services sélectionnés</a>
+    </div>
+    <div class="summary__col">
+      <p class="summary__label">Date de renouvellement</p>
+      <p class="summary__value" data-bind="renewal">[DATE]</p>
+      <a href="#" class="summary__link">Informations de paiement</a>
+    </div>
+    <div class="summary__col">
+      <p class="summary__label">Gérer</p>
+      <p class="summary__value">Abonnement</p>
+      <a href="#" class="summary__link">Mettre en pause, modifier ou résilier</a>
+    </div>
+  </section>
+
+  <!-- Écran 1 · Camille (non abonnée) : essai à la carte — Figma « ÉTAPE 1 » 230:473 -->
+  <main class="intro" data-show="intro" data-for="camille">
+    <section class="hero reveal" style="--i:3" aria-labelledby="hero-title-camille">
+      <div class="hero__text">
+        <h1 class="hero__title" id="hero-title-camille">Choisissez vos services.<br>Ne payez que ceux-là.</h1>
+        <p class="hero__sub">Composez votre Prime et essayez-le gratuitement<br>pendant 30 jours.</p>
+      </div>
+      <div class="offer">
+        <ol class="steps">
+          <li><span class="steps__num">1</span><span><strong>Composez votre Prime</strong>Votre prix s'ajuste en direct.</span></li>
+          <li><span class="steps__num">2</span><span><strong>Créez votre compte Amazon</strong>Ou connectez-vous si vous en avez un.</span></li>
+          <li><span class="steps__num">3</span><span><strong>Profitez de 30 jours gratuits</strong>Vous payez ensuite le prix de votre sélection.</span></li>
+        </ol>
+        <a href="#composer" class="btn-primary">Composer mon Prime</a>
+        <p class="offer__note">Sans engagement, résiliable à tout moment.</p>
+      </div>
+    </section>
+
+    <section class="usage" aria-labelledby="catalog-title">
+      <div class="usage__head reveal" style="--i:4">
+        <h2 id="catalog-title">Six services, à la carte</h2>
+        <p class="usage__note">Jamais plus de <span data-bind="full-price">6,99 €</span>/mois, même en prenant tout</p>
+      </div>
+      <ul class="usage__grid" id="catalog-tiles"></ul>
+    </section>
+
+    <footer class="alt reveal" style="--i:11">
+      <p>Vous préférez une autre option ?</p>
+      <nav class="alt__links" aria-label="Autres options">
+        <a href="#">Prendre Prime complet</a>
+        <a href="#">Étudiant ou 18-24 ans : prix réduit</a>
+        <a href="#">Non, merci</a>
+      </nav>
+    </footer>
+  </main>
+
+  <!-- Écran 1 · Thomas (abonné) : constat d'usage -->
+  <main class="intro" data-show="intro" data-for="thomas">
+    <section class="hero reveal" style="--i:3" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <h1 class="hero__title" id="hero-title" data-bind="hero-title">Vous payez 6 services.<br>Vous en utilisez 2.</h1>
+        <p class="hero__sub">Gardez ceux qui vous servent, retirez les autres.<br>Votre prix s'ajuste.</p>
+      </div>
+      <div class="offer">
+        <p class="offer__now">
+          <span data-bind="all-count">Aujourd'hui, 6 services</span>
+          <span><span data-bind="full-price">6,99 €</span>/mois</span>
+        </p>
+        <div class="offer__reco">
+          <div>
+            <p class="offer__names" data-bind="used-names">Livraison + Vidéo</p>
+            <p class="offer__saving" data-bind="used-saving">2,01 € de moins par mois</p>
+          </div>
+          <p class="offer__price"><span data-bind="used-total">4,98 €</span><small>/mois</small></p>
+        </div>
+        <a href="#composer" class="btn-primary">Composer mon Prime</a>
+        <p class="offer__note">Rien ne change avant votre validation.</p>
+      </div>
+    </section>
+
+    <section class="usage" aria-labelledby="usage-title">
+      <div class="usage__head reveal" style="--i:4">
+        <h2 id="usage-title">Votre Prime sur 12 mois</h2>
+        <p class="usage__note">Données décalées de 48 heures au plus</p>
+      </div>
+      <ul class="usage__grid" id="usage"></ul>
+    </section>
+
+    <footer class="alt reveal" style="--i:11">
+      <p>Vous préférez une autre option ?</p>
+      <nav class="alt__links" aria-label="Autres options">
+        <a href="#">Garder Prime complet</a>
+        <a href="#">Mettre en pause</a>
+        <a href="#">Résilier mon abonnement</a>
+      </nav>
+    </footer>
+  </main>
+
+  <!-- Écran 2 : configurateur -->
+  <main class="configurator" id="composer" data-show="compose" hidden>
+    <div class="compose">
+      <div class="compose__head reveal" style="--i:3">
+        <div>
+          <h1 class="compose__title" data-bind="title">
+            Composez votre Prime et économisez <span class="saving">2,01 €</span> par mois
+          </h1>
+          <p class="compose__sub">Ajoutez ou retirez des services : votre prix s'ajuste en direct. Vous ne payez que ce que vous utilisez.</p>
+        </div>
+        <div class="compose__actions">
+          <button type="button" class="btn-outline" data-action="select-all">Tout sélectionner</button>
+          <button type="button" class="btn-outline" data-action="clear-all">Tout retirer</button>
+        </div>
+      </div>
+
+      <div class="compose__body">
+        <div class="catalog">
+          <div class="grid" id="services" role="group" aria-label="Services Prime"></div>
+          <p class="conditions reveal" style="--i:10">
+            <span>Modifiable une fois par mois</span><span aria-hidden="true">·</span>
+            <span>Pause de 1 à 3 mois</span><span aria-hidden="true">·</span>
+            <span>Jamais plus cher que l'offre complète</span>
+          </p>
+        </div>
+
+        <aside class="recap reveal" style="--i:6" aria-label="Votre Prime">
+          <div class="recap__head">
+            <h2>Votre Prime</h2>
+            <span class="badge badge--solid" data-bind="count-badge">2 SERVICES</span>
+          </div>
+          <ul class="recap__list" id="recap-list"></ul>
+          <p class="recap__excluded" data-bind="excluded" hidden>Non inclus : Musique, Jeux, Lecture, Photos</p>
+          <div class="recap__subtotal">
+            <span>Sous-total des services</span>
+            <span data-bind="subtotal">4,98 €</span>
+          </div>
+          <p class="recap__cap" data-bind="cap" hidden>Plafonné au prix de Prime complet</p>
+          <p class="recap__total"><span data-bind="total-big">4,98 €</span><small>/mois</small></p>
+          <div class="compare">
+            <div class="compare__labels">
+              <span>Par rapport à Prime complet (6,99 €)</span>
+              <span data-bind="percent">71 %</span>
+            </div>
+            <div class="compare__bar"><div class="compare__fill" data-bind="bar"></div></div>
+          </div>
+          <button type="button" class="btn-primary" data-action="validate" data-bind="cta">Valider mon Prime · 4,98 €/mois</button>
+          <p class="recap__legal">
+            Sans engagement. Vous pouvez modifier vos services une fois par mois ou
+            <a href="#">résilier à tout moment</a>. Tarifs indicatifs à des fins de maquette.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirmation -->
+  <dialog class="modal" id="confirm">
+    <div class="modal__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2 data-bind="confirm-title">Votre Prime est à jour</h2>
+    <p class="modal__text" data-bind="confirm-text"></p>
+    <ul class="modal__list" data-bind="confirm-list"></ul>
+    <p class="modal__note" data-bind="confirm-note"></p>
+    <form method="dialog"><button class="btn-primary" data-bind="confirm-cta">Retour à mon abonnement</button></form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
